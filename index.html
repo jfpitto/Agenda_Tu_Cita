@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; form-action 'none'; base-uri 'self'; object-src 'none';">
+    <!-- CSP compatible con GitHub Pages, Google Calendar, WhatsApp, mailto:, data: y blob: -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://calendar.google.com https://wa.me mailto: data: blob:; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://calendar.google.com https://wa.me data: blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none';">
     <title>Agendar Mantenimiento de Computadores a Domicilio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -81,7 +82,7 @@
                     Agenda el mantenimiento de tu computador en minutos
                 </h2>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Completa tus datos, elige el tipo de mantenimiento y obtén tu tarjeta de cita para enviar por WhatsApp o agendar en Google Calendar.
+                    Completa tus datos, elige el tipo de mantenimiento y obtén tu tarjeta de cita para enviar por WhatsApp, correo o agendar en Google Calendar.
                 </p>
             </div>
             <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-2xl bg-white/5 border border-white/10 items-center justify-center rotate-6" aria-hidden="true">
@@ -168,7 +169,7 @@
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">Los campos con <span class="text-rose-500 font-bold">*</span> son obligatorios.</p>
                     </div>
 
-                    <!-- Campo honeypot anti-bots -->
+                    <!-- Campo honeypot oculto anti-bots -->
                     <div class="hidden" aria-hidden="true">
                         <label for="websiteUrl">No completar este campo</label>
                         <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off">
@@ -255,11 +256,26 @@
                         </div>
                     </div>
 
-                    <!-- 4 y 5. Fecha y hora -->
+                    <!-- Correo del cliente (opcional) -->
+                    <div>
+                        <label for="clientEmail" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Correo electrónico del cliente (Opcional)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            </span>
+                            <input type="email" id="clientEmail" name="clientEmail" maxlength="100"
+                                   placeholder="Ej: cliente@correo.com (opcional)"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- 4 y 5. Fecha deseada y franja horaria -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="visitDate" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                4. Fecha de la visita <span class="text-rose-500">*</span>
+                                4. Fecha deseada <span class="text-rose-500">*</span>
                             </label>
                             <input type="date" id="visitDate" name="visitDate" required
                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
@@ -267,7 +283,7 @@
 
                         <div>
                             <label for="visitTime" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                5. Hora deseada <span class="text-rose-500">*</span>
+                                5. Franja horaria <span class="text-rose-500">*</span>
                             </label>
                             <select id="visitTime" name="visitTime" required
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
@@ -285,10 +301,10 @@
                         </div>
                     </div>
 
-                    <!-- 6. Dirección o barrio -->
+                    <!-- 6. Dirección / Barrio -->
                     <div>
                         <label for="clientAddress" class="block text-sm font-bold text-slate-800 mb-1.5">
-                            6. Dirección o barrio (Opcional para servicio a domicilio)
+                            6. Dirección / Barrio (Servicio a domicilio)
                         </label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
@@ -300,11 +316,11 @@
                         </div>
                     </div>
 
-                    <!-- 7. Situación del equipo y atajos -->
+                    <!-- 7. Situación del equipo y chips de atajos rápidos -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <label for="equipmentIssue" class="block text-sm font-bold text-slate-800">
-                                7. Situación o detalle del equipo <span class="text-rose-500">*</span>
+                                7. Situación del equipo <span class="text-rose-500">*</span>
                             </label>
                             <span id="charCounter" class="text-[11px] text-slate-400 font-medium">0 / 500</span>
                         </div>
@@ -413,6 +429,11 @@
                                 </div>
                             </div>
 
+                            <div id="summaryEmailRow" class="bg-white p-2.5 rounded-xl border border-slate-200/70 hidden">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Correo del Cliente</span>
+                                <span id="summaryEmail" class="font-semibold text-slate-800 text-xs break-all"></span>
+                            </div>
+
                             <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
@@ -470,10 +491,10 @@
                         </div>
                     </div>
 
-                    <!-- Integración Google Calendar y Gmail -->
+                    <!-- Integración Google Calendar y borrador de correo -->
                     <div class="pt-3 border-t border-slate-200/80 space-y-2">
                         <span class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-envelope text-brand-600" aria-hidden="true"></i> Agenda en Google Calendar y notificación Gmail
+                            <i class="fa-solid fa-envelope text-brand-600" aria-hidden="true"></i> Agenda en Google Calendar y borrador de correo
                         </span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer"
@@ -485,7 +506,7 @@
                             <a id="mailtoConfirmBtn" href="#"
                                class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all">
                                 <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                                <span>Enviar por Gmail / Correo</span>
+                                <span>Borrador de Correo</span>
                             </a>
                         </div>
                     </div>
@@ -531,7 +552,7 @@
                 TECHNICIAN_EMAIL: 'johannfernandopitto@gmail.com',
                 TECHNICIAN_WHATSAPP: '573226218053',
                 TECHNICIAN_PHONE_DISPLAY: '322 621 8053',
-                STORAGE_KEY: 'pc_maintenance_appointments_v3',
+                STORAGE_KEY: 'pc_maintenance_appointments_v4',
                 MAX_HISTORY_ITEMS: 20,
                 COOLDOWN_MS: 4000,
                 ALLOWED_SERVICE_TYPES: Object.freeze({
@@ -622,6 +643,19 @@
             }
 
             /**
+             * Valida y limpia un correo electrónico opcional del cliente.
+             */
+            function validateAndSanitizeOptionalEmail(rawEmail) {
+                const clean = sanitizePlainText(rawEmail || '', 100).toLowerCase();
+                if (!clean) return { valid: true, value: '' };
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+                if (!emailPattern.test(clean)) {
+                    return { valid: false, value: '' };
+                }
+                return { valid: true, value: clean };
+            }
+
+            /**
              * Valida que la fecha YYYY-MM-DD sea real y esté dentro del rango permitido.
              */
             function validateDateRange(dateStr) {
@@ -695,7 +729,7 @@
             }
 
             /**
-             * Construye la URL de Google Calendar prellenada con el invitado johannfernandopitto@gmail.com.
+             * Construye la URL de Google Calendar usando URLSearchParams estándar para evitar '+' manuales.
              */
             function buildGoogleCalendarUrl(appointment) {
                 const cleanDate = appointment.date.replace(/-/g, '');
@@ -706,67 +740,72 @@
 
                 const details = [
                     `Código de cita: ${appointment.code}`,
+                    `Servicio: ${appointment.serviceLabel}`,
+                    `Cliente: ${appointment.name}`,
+                    `Celular / WhatsApp: ${appointment.phone}`,
+                    appointment.email ? `Correo cliente: ${appointment.email}` : null,
+                    appointment.address ? `Dirección / Barrio: ${appointment.address}` : null,
+                    `Situación del equipo: ${appointment.issue}`,
+                    `Técnico: ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`
+                ].filter(Boolean).join('\n');
+
+                const params = new URLSearchParams({
+                    action: 'TEMPLATE',
+                    text: `${appointment.serviceLabel} (${appointment.code}) - ${appointment.name}`,
+                    dates: `${startStr}/${endStr}`,
+                    details: details,
+                    location: appointment.address || 'Servicio a Domicilio',
+                    add: CONFIG.TECHNICIAN_EMAIL
+                });
+
+                return `https://calendar.google.com/calendar/render?${params.toString()}`;
+            }
+
+            /**
+             * Construye la URL de WhatsApp con formato limpio y símbolos compatibles con WhatsApp,
+             * usando saltos de línea reales codificados con encodeURIComponent.
+             */
+            function buildWhatsAppUrl(appointment) {
+                const lines = [
+                    `[CITA ${appointment.code}] ${appointment.serviceLabel}`,
+                    '----------------------------------------',
+                    `Cliente: ${appointment.name}`,
+                    `WhatsApp: ${appointment.phone}`,
+                    appointment.email ? `Correo: ${appointment.email}` : null,
+                    `Fecha y hora: ${appointment.friendlyDateTime}`,
+                    appointment.address ? `Direccion / Barrio: ${appointment.address}` : null,
+                    `Situacion del equipo: ${appointment.issue}`,
+                    '----------------------------------------',
+                    `Tecnico: ${CONFIG.TECHNICIAN_NAME} | Tel: ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`
+                ].filter(Boolean);
+
+                const messageText = lines.join('\n');
+                return `https://wa.me/${CONFIG.TECHNICIAN_WHATSAPP}?text=${encodeURIComponent(messageText)}`;
+            }
+
+            /**
+             * Construye la URL mailto hacia johannfernandopitto@gmail.com con asunto y cuerpo
+             * limpios codificados mediante encodeURIComponent.
+             */
+            function buildMailtoUrl(appointment) {
+                const subjectText = `Nueva Cita [${appointment.code}]: ${appointment.serviceLabel} - ${appointment.name}`;
+                const bodyText = [
+                    `Hola ${CONFIG.TECHNICIAN_NAME},`,
+                    '',
+                    'Se ha registrado una solicitud de cita a domicilio:',
+                    `Codigo: ${appointment.code}`,
                     `Tipo de mantenimiento: ${appointment.serviceLabel}`,
                     `Cliente: ${appointment.name}`,
                     `Celular / WhatsApp: ${appointment.phone}`,
-                    appointment.address ? `Dirección: ${appointment.address}` : null,
-                    `Situación del equipo: ${appointment.issue}`,
-                    `Técnico asignado: ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`
-                ].filter(Boolean).join('\n');
-
-                const url = new URL('https://calendar.google.com/calendar/render');
-                url.searchParams.set('action', 'TEMPLATE');
-                url.searchParams.set('text', `${appointment.serviceLabel} (${appointment.code}) - ${appointment.name}`);
-                url.searchParams.set('dates', `${startStr}/${endStr}`);
-                url.searchParams.set('details', details);
-                url.searchParams.set('location', appointment.address || 'Servicio a Domicilio');
-                url.searchParams.set('add', CONFIG.TECHNICIAN_EMAIL);
-                return url.toString();
-            }
-
-            /**
-             * Construye la URL de WhatsApp con formato de tarjeta de cita para el técnico.
-             */
-            function buildWhatsAppUrl(appointment) {
-                const message = [
-                    `🎫 *TARJETA DE CITA (${appointment.code})*`,
-                    `🔧 *Servicio:* ${appointment.serviceLabel}`,
-                    `━━━━━━━━━━━━━━━━━━━━`,
-                    `👤 *Cliente:* ${appointment.name}`,
-                    `📱 *WhatsApp:* ${appointment.phone}`,
-                    `📅 *Fecha y Hora:* ${appointment.friendlyDateTime}`,
-                    appointment.address ? `📍 *Dirección:* ${appointment.address}` : null,
-                    `💻 *Situación:* ${appointment.issue}`,
-                    `━━━━━━━━━━━━━━━━━━━━`,
-                    `👨‍🔧 *Técnico:* ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`
-                ].filter(Boolean).join('\n');
-
-                const url = new URL(`https://wa.me/${CONFIG.TECHNICIAN_WHATSAPP}`);
-                url.searchParams.set('text', message);
-                return url.toString();
-            }
-
-            /**
-             * Construye la URL mailto hacia johannfernandopitto@gmail.com.
-             */
-            function buildMailtoUrl(appointment) {
-                const subject = `Nueva Cita [${appointment.code}]: ${appointment.serviceLabel} - ${appointment.name}`;
-                const body = [
-                    'Hola Johann,',
+                    appointment.email ? `Correo del cliente: ${appointment.email}` : null,
+                    `Fecha y hora: ${appointment.friendlyDateTime}`,
+                    appointment.address ? `Direccion / Barrio: ${appointment.address}` : null,
+                    `Situacion del equipo: ${appointment.issue}`,
                     '',
-                    `Se ha generado una cita (${appointment.code}) con los siguientes datos:`,
-                    `- Tipo de mantenimiento: ${appointment.serviceLabel}`,
-                    `- Cliente: ${appointment.name}`,
-                    `- Celular / WhatsApp: ${appointment.phone}`,
-                    `- Fecha y hora: ${appointment.friendlyDateTime}`,
-                    appointment.address ? `- Dirección: ${appointment.address}` : null,
-                    `- Situación del equipo: ${appointment.issue}`
+                    `Contacto tecnico: ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`
                 ].filter(Boolean).join('\n');
 
-                const url = new URL(`mailto:${CONFIG.TECHNICIAN_EMAIL}`);
-                url.searchParams.set('subject', subject);
-                url.searchParams.set('body', body);
-                return url.toString();
+                return `mailto:${CONFIG.TECHNICIAN_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
             }
 
             /**
@@ -781,7 +820,7 @@
             }
 
             /**
-             * Descarga un archivo de recordatorio .ICS sin requerir cuenta de correo.
+             * Descarga un archivo de recordatorio .ICS con alarma 30 minutos antes.
              */
             function downloadAppointmentIcs(appointment) {
                 if (!appointment) return;
@@ -809,6 +848,7 @@
                         `Código: ${appointment.code}`,
                         `Servicio: ${appointment.serviceLabel}`,
                         `Cliente: ${appointment.name} (${appointment.phone})`,
+                        appointment.email ? `Correo: ${appointment.email}` : null,
                         appointment.address ? `Dirección: ${appointment.address}` : null,
                         `Situación: ${appointment.issue}`,
                         `Técnico: ${CONFIG.TECHNICIAN_NAME} - ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`
@@ -847,7 +887,7 @@
                     link.click();
                     document.body.removeChild(link);
                     setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-                    showModalFeedback('Recordatorio (.ICS) descargado correctamente.');
+                    showModalFeedback('Recordatorio (.ICS) descargado con alarma 30 minutos antes.');
                 } catch (_err) {
                     showModalFeedback('No se pudo generar el archivo .ICS en este navegador. Puedes usar WhatsApp o Google Calendar.');
                 }
@@ -907,7 +947,7 @@
                 try {
                     const canvas = document.createElement('canvas');
                     const width = 900;
-                    const height = 620;
+                    const height = 640;
                     canvas.width = width;
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
@@ -985,27 +1025,36 @@
                     ctx.fillStyle = '#ffffff';
                     ctx.strokeStyle = '#e2e8f0';
                     ctx.lineWidth = 1.5;
-                    drawRoundedRect(ctx, 44, 394, 812, 134, 14);
+                    drawRoundedRect(ctx, 44, 394, 812, 154, 14);
                     ctx.fill();
                     ctx.stroke();
 
                     let textY = 420;
+                    if (appointment.email) {
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+                        ctx.fillText('CORREO CLIENTE:', 62, textY);
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = '600 14px Inter, system-ui, sans-serif';
+                        ctx.fillText(appointment.email.slice(0, 68), 205, textY);
+                        textY += 24;
+                    }
                     if (appointment.address) {
                         ctx.fillStyle = '#64748b';
                         ctx.font = 'bold 12px Inter, system-ui, sans-serif';
                         ctx.fillText('DIRECCIÓN / BARRIO:', 62, textY);
                         ctx.fillStyle = '#0f172a';
-                        ctx.font = '600 15px Inter, system-ui, sans-serif';
+                        ctx.font = '600 14px Inter, system-ui, sans-serif';
                         ctx.fillText(appointment.address.slice(0, 68), 220, textY);
-                        textY += 28;
+                        textY += 26;
                     }
 
                     ctx.fillStyle = '#64748b';
                     ctx.font = 'bold 12px Inter, system-ui, sans-serif';
                     ctx.fillText('SITUACIÓN DEL EQUIPO:', 62, textY);
                     ctx.fillStyle = '#334155';
-                    ctx.font = '500 15px Inter, system-ui, sans-serif';
-                    drawWrappedCanvasText(ctx, appointment.issue, 62, textY + 24, 776, 22, 3);
+                    ctx.font = '500 14px Inter, system-ui, sans-serif';
+                    drawWrappedCanvasText(ctx, appointment.issue, 62, textY + 22, 776, 20, 3);
 
                     ctx.fillStyle = '#f1f5f9';
                     ctx.fillRect(0, height - 64, width, 64);
@@ -1071,6 +1120,9 @@
                 const phone = validateAndSanitizePhone(rawItem.phone);
                 if (!name || !phone) return null;
 
+                const emailCheck = validateAndSanitizeOptionalEmail(rawItem.email || '');
+                const email = emailCheck.valid ? emailCheck.value : '';
+
                 if (typeof rawItem.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(rawItem.date)) return null;
                 if (!CONFIG.ALLOWED_TIMES.includes(rawItem.time)) return null;
 
@@ -1089,6 +1141,7 @@
                     serviceLabel: CONFIG.ALLOWED_SERVICE_TYPES[serviceKey],
                     name,
                     phone,
+                    email,
                     date: rawItem.date,
                     time: rawItem.time,
                     address,
@@ -1253,6 +1306,18 @@
                         displayAppointmentCardModal(item);
                     });
 
+                    const pngBtn = document.createElement('button');
+                    pngBtn.type = 'button';
+                    pngBtn.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-800 hover:bg-slate-300';
+                    const imgIcon = document.createElement('i');
+                    imgIcon.className = 'fa-solid fa-image';
+                    imgIcon.setAttribute('aria-hidden', 'true');
+                    pngBtn.appendChild(imgIcon);
+                    pngBtn.appendChild(document.createTextNode(' PNG'));
+                    pngBtn.addEventListener('click', () => {
+                        downloadAppointmentCardPng(item);
+                    });
+
                     const waLink = document.createElement('a');
                     if (isTrustedExternalUrl(item.whatsappUrl)) {
                         waLink.href = item.whatsappUrl;
@@ -1280,6 +1345,7 @@
                     calLink.appendChild(document.createTextNode(' Calendar'));
 
                     actionsRow.appendChild(viewCardBtn);
+                    actionsRow.appendChild(pngBtn);
                     actionsRow.appendChild(waLink);
                     actionsRow.appendChild(calLink);
 
@@ -1325,6 +1391,16 @@
                 document.getElementById('summaryPhone').textContent = appointment.phone;
                 document.getElementById('summaryDateTime').textContent = appointment.friendlyDateTime;
                 document.getElementById('summaryIssue').textContent = appointment.issue;
+
+                const emailRow = document.getElementById('summaryEmailRow');
+                const emailSpan = document.getElementById('summaryEmail');
+                if (appointment.email) {
+                    emailSpan.textContent = appointment.email;
+                    emailRow.classList.remove('hidden');
+                } else {
+                    emailSpan.textContent = '';
+                    emailRow.classList.add('hidden');
+                }
 
                 const addressRow = document.getElementById('summaryAddressRow');
                 const addressSpan = document.getElementById('summaryAddress');
@@ -1592,6 +1668,7 @@
 
                     const rawName = document.getElementById('clientName').value;
                     const rawPhone = document.getElementById('clientPhone').value;
+                    const rawEmail = document.getElementById('clientEmail').value;
                     const rawDate = document.getElementById('visitDate').value;
                     const rawTime = document.getElementById('visitTime').value;
                     const rawAddress = document.getElementById('clientAddress').value;
@@ -1599,6 +1676,7 @@
 
                     const validName = validateAndSanitizeName(rawName);
                     const validPhone = validateAndSanitizePhone(rawPhone);
+                    const emailCheck = validateAndSanitizeOptionalEmail(rawEmail);
                     const cleanAddress = sanitizePlainText(rawAddress, 120);
                     const cleanIssue = sanitizePlainText(rawIssue, 500);
 
@@ -1614,6 +1692,11 @@
                     if (!validPhone) {
                         showFormError('Ingresa un número de celular o WhatsApp válido (entre 7 y 15 dígitos).');
                         document.getElementById('clientPhone').focus();
+                        return;
+                    }
+                    if (!emailCheck.valid) {
+                        showFormError('Ingresa un correo electrónico válido o déjalo vacío.');
+                        document.getElementById('clientEmail').focus();
                         return;
                     }
                     if (!validateDateRange(rawDate)) {
@@ -1640,6 +1723,7 @@
                         serviceLabel: CONFIG.ALLOWED_SERVICE_TYPES[serviceKey],
                         name: validName,
                         phone: validPhone,
+                        email: emailCheck.value,
                         date: rawDate,
                         time: rawTime,
                         address: cleanAddress,
