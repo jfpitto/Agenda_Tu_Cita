@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; form-action 'none'; base-uri 'self'; object-src 'none';">
     <title>Agendar Mantenimiento de Computadores a Domicilio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for crisp technical & UI icons -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <script>
         tailwind.config = {
@@ -33,33 +33,34 @@
                     }
                 }
             }
-        }
+        };
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white min-h-screen flex flex-col">
 
-    <!-- Top Navigation / Header -->
+    <!-- Encabezado superior -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20">
-                    <i class="fa-solid fa-laptop-medical text-lg"></i>
+                    <i class="fa-solid fa-laptop-medical text-lg" aria-hidden="true"></i>
                 </div>
                 <div>
                     <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Soporte Técnico PC</h1>
                     <p class="text-xs text-slate-500 font-medium">Servicio Profesional a Domicilio</p>
                 </div>
             </div>
+
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://wa.me/573226218053" target="_blank" rel="noopener noreferrer" 
+                <a id="headerWhatsappLink" href="https://wa.me/573226218053" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs sm:text-sm font-semibold transition-all">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
                     <span class="hidden sm:inline">322 621 8053</span>
                     <span class="sm:hidden">Chat</span>
                 </a>
-                <button type="button" id="openHistoryBtn" 
+                <button type="button" id="openHistoryBtn"
                         class="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
                     <span class="hidden sm:inline">Mis Citas</span>
                     <span id="historyBadge" class="hidden bg-brand-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
                 </button>
@@ -67,261 +68,250 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Contenido principal -->
     <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-        
-        <!-- Hero Banner -->
-        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+
+        <!-- Banner principal -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
             <div class="relative z-10 max-w-2xl">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-brand-100 text-xs font-semibold mb-3 border border-white/10">
-                    <i class="fa-solid fa-house-chimney-user text-brand-400"></i> Atención directa en tu hogar u oficina
+                    <i class="fa-solid fa-house-chimney-user text-brand-400" aria-hidden="true"></i> Atención directa en tu hogar u oficina
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
                     Agenda el mantenimiento de tu computador en minutos
                 </h2>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Completa tus datos, elige el tipo de revisión y deja tu visita programada directamente en Google Calendar con notificación inmediata.
+                    Completa tus datos, elige el tipo de mantenimiento y obtén tu tarjeta de cita para enviar por WhatsApp o agendar en Google Calendar.
                 </p>
             </div>
-            <!-- Decorative subtle grid icon -->
-            <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-2xl bg-white/5 border border-white/10 items-center justify-center rotate-6">
+            <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-2xl bg-white/5 border border-white/10 items-center justify-center rotate-6" aria-hidden="true">
                 <i class="fa-solid fa-screwdriver-wrench text-5xl text-brand-400/80"></i>
             </div>
-        </div>
+        </section>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Left Column: Explanatory Guide (Preventivo vs Correctivo) -->
-            <div class="lg:col-span-5 space-y-5 order-2 lg:order-1">
+
+            <!-- Columna izquierda: Guía Preventivo vs Correctivo -->
+            <aside class="lg:col-span-5 space-y-5 order-2 lg:order-1">
                 <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
                     <div class="flex items-center gap-2.5 mb-4">
                         <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-                            <i class="fa-solid fa-circle-info"></i>
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                         </div>
                         <div>
                             <h3 class="font-bold text-slate-900 text-base">¿Qué servicio necesita tu equipo?</h3>
-                            <p class="text-xs text-slate-500">Guía rápida para elegir la opción correcta</p>
+                            <p class="text-xs text-slate-500">Guía clara para diferenciar cada mantenimiento</p>
                         </div>
                     </div>
 
                     <div class="space-y-4">
-                        <!-- Card Preventivo -->
+                        <!-- Tarjeta Preventivo -->
                         <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 transition-all hover:shadow-sm">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="inline-flex items-center gap-2 font-bold text-emerald-900 text-sm">
-                                    <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                                    <i class="fa-solid fa-shield-halved text-emerald-600" aria-hidden="true"></i>
                                     Mantenimiento Preventivo
                                 </span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Cuidado</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Prevención</span>
                             </div>
                             <p class="text-xs text-emerald-950/80 leading-relaxed mb-2.5">
-                                Ideal si tu equipo funciona bien pero lleva <strong>más de 6 meses sin revisión</strong>, se calienta o suena mucho el ventilador.
+                                Ideal si tu computador funciona bien pero lleva <strong>varios meses sin revisión</strong>, acumula polvo o empieza a calentarse.
                             </p>
                             <ul class="text-xs text-emerald-900 space-y-1">
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Limpieza física interna y externa (polvo).</li>
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Cambio de pasta térmica de alto rendimiento.</li>
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i> Optimización del sistema y actualizaciones.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5" aria-hidden="true"></i> Limpieza física interna y externa de polvo.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5" aria-hidden="true"></i> Cambio de pasta térmica y revisión de ventiladores.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5" aria-hidden="true"></i> Optimización general para prolongar su vida útil.</li>
                             </ul>
                         </div>
 
-                        <!-- Card Correctivo -->
+                        <!-- Tarjeta Correctivo -->
                         <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 transition-all hover:shadow-sm">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="inline-flex items-center gap-2 font-bold text-blue-900 text-sm">
-                                    <i class="fa-solid fa-wrench text-blue-600"></i>
+                                    <i class="fa-solid fa-wrench text-blue-600" aria-hidden="true"></i>
                                     Mantenimiento Correctivo
                                 </span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Reparación</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Solución de fallas</span>
                             </div>
                             <p class="text-xs text-blue-950/80 leading-relaxed mb-2.5">
-                                Recomendado cuando el computador <strong>ya presenta una falla</strong> que te impide trabajar con normalidad.
+                                Recomendado cuando el equipo <strong>ya presenta una falla</strong> o comportamiento anómalo que afecta tu trabajo o estudio.
                             </p>
                             <ul class="text-xs text-blue-900 space-y-1">
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> Equipo demasiado lento, se congela o reinicia.</li>
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> No enciende, pantalla azul o error de arranque.</li>
-                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5"></i> Eliminación de virus, cambio a SSD o formateo.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5" aria-hidden="true"></i> Lentitud extrema, bloqueos o reinicios inesperados.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5" aria-hidden="true"></i> No enciende, pantallas azules o fallos del sistema.</li>
+                                <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-600 mt-0.5" aria-hidden="true"></i> Diagnóstico de hardware, virus, formateo o SSD.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <!-- Direct Contact Card -->
+                <!-- Contacto directo -->
                 <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-4">
                     <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">¿Tienes dudas urgentes?</p>
-                        <p class="text-sm font-bold text-slate-900 mt-0.5">Escríbeme o llámame directo</p>
-                        <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-phone text-brand-600 mr-1"></i> +57 322 621 8053</p>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Atención directa</p>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">Johann Fernando Pitto</p>
+                        <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-phone text-brand-600 mr-1" aria-hidden="true"></i> +57 322 621 8053</p>
                     </div>
-                    <a href="https://wa.me/573226218053?text=Hola%2C%20necesito%20asesor%C3%ADa%20para%20el%20mantenimiento%20de%20mi%20computador." 
-                       target="_blank" rel="noopener noreferrer"
+                    <a id="asideWhatsappLink" href="https://wa.me/573226218053" target="_blank" rel="noopener noreferrer"
                        class="shrink-0 w-12 h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25 transition-transform active:scale-95"
-                       title="Contactar por WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                       aria-label="Contactar por WhatsApp al 322 621 8053">
+                        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                     </a>
                 </div>
-            </div>
+            </aside>
 
-            <!-- Right Column: Interactive Appointment Form -->
-            <div class="lg:col-span-7 order-1 lg:order-2">
+            <!-- Columna derecha: Formulario interactivo -->
+            <section class="lg:col-span-7 order-1 lg:order-2">
                 <form id="bookingForm" novalidate autocomplete="off" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-lg shadow-slate-200/40 space-y-6">
                     <div class="border-b border-slate-100 pb-4">
                         <h3 class="text-xl font-bold text-slate-900">Datos de tu Cita a Domicilio</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Todos los campos marcados con <span class="text-rose-500 font-bold">*</span> son obligatorios.</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Los campos con <span class="text-rose-500 font-bold">*</span> son obligatorios.</p>
                     </div>
 
-                    <!-- Anti-Spam Honeypot Field (Hidden from legitimate users, catches automated bots) -->
+                    <!-- Campo honeypot anti-bots -->
                     <div class="hidden" aria-hidden="true">
-                        <label for="websiteUrl">No llenar este campo</label>
+                        <label for="websiteUrl">No completar este campo</label>
                         <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off">
                     </div>
 
-                    <!-- Alert / Validation Message Box -->
+                    <!-- Caja de alertas de validación o estado -->
                     <div id="formAlert" role="alert" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3">
-                        <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5 text-base"></i>
-                        <div id="formAlertText" class="font-medium"></div>
+                        <i id="formAlertIcon" class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5 text-base shrink-0" aria-hidden="true"></i>
+                        <div id="formAlertText" class="font-medium break-words"></div>
                     </div>
 
-                    <!-- Step 1: Tipo de Mantenimiento (Visual Selector) -->
+                    <!-- 1. Tipo de mantenimiento -->
                     <div>
                         <label class="block text-sm font-bold text-slate-800 mb-2.5">
-                            1. Selecciona el tipo de mantenimiento <span class="text-rose-500">*</span>
+                            1. Tipo de mantenimiento <span class="text-rose-500">*</span>
                         </label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="serviceTypeGroup">
-                            <!-- Option: Preventivo -->
                             <label class="cursor-pointer relative">
                                 <input type="radio" name="serviceType" value="preventivo" class="peer sr-only" checked>
-                                <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 transition-all h-full flex flex-col justify-between">
+                                <div class="service-card p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/60 transition-all h-full flex flex-col justify-between">
                                     <div class="flex items-center justify-between mb-1">
                                         <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                            <i class="fa-solid fa-shield-halved"></i>
+                                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                                         </span>
-                                        <span class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-emerald-600 flex items-center justify-center check-dot">
-                                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 opacity-0 transition-opacity"></span>
+                                        <span class="radio-indicator w-5 h-5 rounded-full border-2 border-emerald-600 flex items-center justify-center">
+                                            <span class="radio-dot w-2.5 h-2.5 rounded-full bg-emerald-600 opacity-100 transition-opacity"></span>
                                         </span>
                                     </div>
                                     <div>
                                         <p class="font-bold text-slate-900 text-sm mt-2">Mantenimiento Preventivo</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Limpieza interna, pasta térmica y optimización.</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Limpieza interna, pasta térmica y prevención.</p>
                                     </div>
                                 </div>
                             </label>
 
-                            <!-- Option: Correctivo -->
                             <label class="cursor-pointer relative">
                                 <input type="radio" name="serviceType" value="correctivo" class="peer sr-only">
-                                <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-brand-600 peer-checked:bg-brand-50/60 transition-all h-full flex flex-col justify-between">
+                                <div class="service-card p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 transition-all h-full flex flex-col justify-between">
                                     <div class="flex items-center justify-between mb-1">
                                         <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
-                                            <i class="fa-solid fa-wrench"></i>
+                                            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
                                         </span>
-                                        <span class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-brand-600 flex items-center justify-center check-dot">
-                                            <span class="w-2.5 h-2.5 rounded-full bg-brand-600 opacity-0 transition-opacity"></span>
+                                        <span class="radio-indicator w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center">
+                                            <span class="radio-dot w-2.5 h-2.5 rounded-full bg-brand-600 opacity-0 transition-opacity"></span>
                                         </span>
                                     </div>
                                     <div>
                                         <p class="font-bold text-slate-900 text-sm mt-2">Mantenimiento Correctivo</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Reparación de fallos, lentitud, virus o piezas.</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Reparación de fallas, lentitud, virus o arranque.</p>
                                     </div>
                                 </div>
                             </label>
                         </div>
                     </div>
 
-                    <!-- Step 2: Datos Personales -->
+                    <!-- 2 y 3. Nombre y WhatsApp/Teléfono -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="clientName" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                2. Tu Nombre Completo <span class="text-rose-500">*</span>
+                                2. Nombre completo <span class="text-rose-500">*</span>
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                    <i class="fa-solid fa-user"></i>
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-user" aria-hidden="true"></i>
                                 </span>
                                 <input type="text" id="clientName" name="clientName" required maxlength="80"
-                                       pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'\-]{2,80}$"
-                                       placeholder="Ej: Carlos Andrés Gómez"
+                                       placeholder="Ej: Laura Marcela Ortiz"
                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
                             </div>
                         </div>
 
                         <div>
                             <label for="clientPhone" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                3. Celular / WhatsApp <span class="text-rose-500">*</span>
+                                3. Celular o WhatsApp <span class="text-rose-500">*</span>
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                    <i class="fa-brands fa-whatsapp"></i>
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                                 </span>
                                 <input type="tel" id="clientPhone" name="clientPhone" required maxlength="20"
-                                       pattern="^\+?[0-9\s\-]{7,20}$"
                                        placeholder="Ej: 310 456 7890"
                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Step 3: Fecha y Hora -->
+                    <!-- 4 y 5. Fecha y hora -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="visitDate" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                4. Fecha de la Visita <span class="text-rose-500">*</span>
+                                4. Fecha de la visita <span class="text-rose-500">*</span>
                             </label>
-                            <div class="relative">
-                                <input type="date" id="visitDate" name="visitDate" required
-                                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
-                            </div>
+                            <input type="date" id="visitDate" name="visitDate" required
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
                         </div>
 
                         <div>
                             <label for="visitTime" class="block text-sm font-bold text-slate-800 mb-1.5">
-                                5. Hora Deseada <span class="text-rose-500">*</span>
+                                5. Hora deseada <span class="text-rose-500">*</span>
                             </label>
-                            <div class="relative">
-                                <select id="visitTime" name="visitTime" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
-                                    <option value="">Selecciona una hora...</option>
-                                    <option value="08:00">08:00 AM</option>
-                                    <option value="09:00">09:00 AM</option>
-                                    <option value="10:00">10:00 AM</option>
-                                    <option value="11:00">11:00 AM</option>
-                                    <option value="14:00">02:00 PM</option>
-                                    <option value="15:00">03:00 PM</option>
-                                    <option value="16:00">04:00 PM</option>
-                                    <option value="17:00">05:00 PM</option>
-                                    <option value="18:00">06:00 PM</option>
-                                </select>
-                            </div>
+                            <select id="visitTime" name="visitTime" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                <option value="">Selecciona una hora...</option>
+                                <option value="08:00">08:00 AM</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Optional Address field for home visit clarity -->
+                    <!-- 6. Dirección o barrio -->
                     <div>
                         <label for="clientAddress" class="block text-sm font-bold text-slate-800 mb-1.5">
-                            6. Dirección o Barrio (Opcional)
+                            6. Dirección o barrio (Opcional para servicio a domicilio)
                         </label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-location-dot"></i>
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                             </span>
                             <input type="text" id="clientAddress" name="clientAddress" maxlength="120"
-                                   placeholder="Ej: Barrio Centro, Calle 30 # 25-10"
+                                   placeholder="Ej: Barrio La Flora, Calle 28 # 14-20"
                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
                         </div>
                     </div>
 
-                    <!-- Step 4: Situación del Equipo -->
+                    <!-- 7. Situación del equipo y atajos -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <label for="equipmentIssue" class="block text-sm font-bold text-slate-800">
-                                7. Situación o problema del equipo <span class="text-rose-500">*</span>
+                                7. Situación o detalle del equipo <span class="text-rose-500">*</span>
                             </label>
                             <span id="charCounter" class="text-[11px] text-slate-400 font-medium">0 / 500</span>
                         </div>
                         <textarea id="equipmentIssue" name="equipmentIssue" rows="3" required maxlength="500"
-                                  placeholder="Cuéntanos qué sucede con tu computador (Ej: Es un portátil Lenovo, está muy lento al encender y se calienta mucho...)"
+                                  placeholder="Describe el modelo del equipo o qué ocurre (Ej: Portátil HP lento al iniciar, requiere limpieza y revisión)."
                                   class="w-full p-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all resize-none"></textarea>
-                        
-                        <!-- Quick symptom chips for faster mobile typing -->
+
                         <div class="mt-2 flex flex-wrap gap-1.5" id="symptomChips">
                             <span class="text-[11px] text-slate-400 mr-1 self-center">Atajos:</span>
                             <button type="button" data-symptom="Equipo muy lento" class="symptom-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">+ Muy lento</button>
@@ -331,62 +321,67 @@
                         </div>
                     </div>
 
-                    <!-- Submit Button -->
+                    <!-- Botón principal -->
                     <div class="pt-2">
                         <button type="submit" id="submitBookingBtn"
                                 class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2.5 transition-all">
-                            <i class="fa-regular fa-calendar-check text-lg"></i>
+                            <i class="fa-regular fa-calendar-check text-lg" aria-hidden="true"></i>
                             <span id="submitBtnText">Generar Tarjeta de Cita</span>
                         </button>
                         <div class="mt-3 flex flex-col items-center gap-1.5 text-center">
                             <p class="text-[11px] text-slate-500">
-                                <strong>¿No tienes correo o Gmail?</strong> No hay problema: al generar tu cita obtendrás tu <strong>Tarjeta Digital</strong> para descargar o enviarla directo por WhatsApp.
+                                <strong>¿Sin correo electrónico?</strong> Puedes enviar tu tarjeta por WhatsApp, descargarla en imagen (.PNG) o guardar un recordatorio (.ICS).
                             </p>
                             <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full font-medium">
-                                <i class="fa-solid fa-lock text-[10px]"></i> Formulario protegido con validación segura y sin dependencias externas
+                                <i class="fa-solid fa-shield-check text-[10px]" aria-hidden="true"></i> Validación local segura y sin dependencias externas de datos
                             </span>
                         </div>
                     </div>
                 </form>
-            </div>
+            </section>
         </div>
     </main>
 
-    <!-- Footer -->
-    <!-- CONFIRMATION & DIGITAL APPOINTMENT CARD MODAL -->
-    <div id="confirmationModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <!-- Backdrop -->
+    <!-- Pie de página -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p><strong class="text-slate-700">Soporte Técnico PC a Domicilio</strong> • Johann Fernando Pitto</p>
+            <p>WhatsApp: <span class="font-semibold text-slate-700">322 621 8053</span> • Correo: <span class="font-semibold text-slate-700">johannfernandopitto@gmail.com</span></p>
+        </div>
+    </footer>
+
+    <!-- Modal: Tarjeta Digital de Cita Agendada -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="confirmationModalTitle" role="dialog" aria-modal="true">
         <div id="confirmationBackdrop" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
             <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-200">
-                
-                <!-- Modal Header -->
+
                 <div class="bg-slate-900 px-6 py-4 text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-ticket"></i>
+                            <i class="fa-solid fa-ticket" aria-hidden="true"></i>
                         </div>
                         <div>
-                            <h3 class="text-base font-bold leading-tight" id="modal-title">Tarjeta de Cita Generada</h3>
-                            <p class="text-[11px] text-slate-300">Guárdala o envíala por WhatsApp sin necesidad de correo</p>
+                            <h3 class="text-base font-bold leading-tight" id="confirmationModalTitle">Tarjeta de Cita Agendada</h3>
+                            <p class="text-[11px] text-slate-300">Comprobante listo para enviar o guardar</p>
                         </div>
                     </div>
-                    <button type="button" id="closeConfirmationBtn" aria-label="Cerrar ventana" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
-                        <i class="fa-solid fa-xmark"></i>
+                    <button type="button" id="closeConfirmationBtn" aria-label="Cerrar ventana de tarjeta" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <!-- Modal Body: Visual Digital Ticket Card + Actions -->
                 <div class="p-5 sm:p-6 space-y-5">
-                    
-                    <!-- High-Contrast Digital Appointment Ticket Card -->
+                    <!-- Mensaje de apoyo para descargas/exportación -->
+                    <div id="modalFeedbackBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium"></div>
+
+                    <!-- Tarjeta visual -->
                     <div id="digitalTicketCard" class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white">
-                        <!-- Ticket Top Banner -->
                         <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-brand-900 px-5 py-4 text-white">
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-300">
-                                    <i class="fa-solid fa-laptop-medical"></i> Soporte Técnico PC
+                                    <i class="fa-solid fa-laptop-medical" aria-hidden="true"></i> Soporte Técnico PC
                                 </span>
                                 <span id="ticketCodeBadge" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-white/15 text-white border border-white/20">
                                     CITA-0000
@@ -395,19 +390,17 @@
                             <div class="flex items-center justify-between gap-2">
                                 <h4 id="summaryService" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h4>
                                 <span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                    <i class="fa-solid fa-circle-check text-[10px]"></i> Agendada
+                                    <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i> Programada
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Perforated Divider -->
-                        <div class="relative flex items-center justify-between bg-slate-50 px-3 py-1 border-b border-dashed border-slate-300">
+                        <div class="relative flex items-center justify-between bg-slate-50 px-3 py-1 border-b border-dashed border-slate-300" aria-hidden="true">
                             <span class="w-3 h-3 rounded-full bg-white border border-slate-200 -ml-4"></span>
                             <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Comprobante de Visita a Domicilio</span>
                             <span class="w-3 h-3 rounded-full bg-white border border-slate-200 -mr-4"></span>
                         </div>
 
-                        <!-- Ticket Details -->
                         <div class="p-4 sm:p-5 bg-slate-50/60 space-y-3 text-sm">
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
@@ -415,17 +408,17 @@
                                     <span id="summaryName" class="font-bold text-slate-900 text-xs sm:text-sm block truncate"></span>
                                 </div>
                                 <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Teléfono / WhatsApp</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Celular / WhatsApp</span>
                                     <span id="summaryPhone" class="font-bold text-slate-900 text-xs sm:text-sm block"></span>
                                 </div>
                             </div>
 
                             <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
-                                    <i class="fa-regular fa-calendar"></i>
+                                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Fecha y Hora Programada</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Fecha y Hora</span>
                                     <span id="summaryDateTime" class="font-extrabold text-slate-900 text-xs sm:text-sm"></span>
                                 </div>
                             </div>
@@ -436,64 +429,63 @@
                             </div>
 
                             <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Diagnóstico / Situación del Equipo</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Situación del Equipo</span>
                                 <p id="summaryIssue" class="text-xs text-slate-700 leading-relaxed break-words"></p>
                             </div>
 
-                            <!-- Technician Footer inside Ticket -->
                             <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
                                 <span><strong class="text-slate-700">Técnico:</strong> Johann Fernando Pitto</span>
-                                <span class="font-semibold text-emerald-700"><i class="fa-brands fa-whatsapp"></i> 322 621 8053</span>
+                                <span class="font-semibold text-emerald-700"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> 322 621 8053</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Section 1: No-Email Instant Actions (WhatsApp + Download PNG + Offline .ICS) -->
+                    <!-- Acciones principales (funcionan sin correo electrónico) -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                <i class="fa-solid fa-bolt text-amber-500"></i> Opción Rápida (Sin necesidad de correo)
+                                <i class="fa-solid fa-bolt text-amber-500" aria-hidden="true"></i> Envío y guardado rápido (Sin correo)
                             </span>
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Recomendado</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Directo</span>
                         </div>
 
                         <a id="whatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
                            class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 transition-all">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Enviar Tarjeta de Cita por WhatsApp</span>
+                            <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                            <span>Enviar Tarjeta por WhatsApp (322 621 8053)</span>
                         </a>
 
                         <div class="grid grid-cols-2 gap-2.5">
                             <button type="button" id="downloadCardPngBtn"
                                     class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm transition-all">
-                                <i class="fa-solid fa-image"></i>
+                                <i class="fa-solid fa-image" aria-hidden="true"></i>
                                 <span>Descargar Tarjeta (.PNG)</span>
                             </button>
 
                             <button type="button" id="downloadIcsBtn"
                                     class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-regular fa-calendar-plus text-brand-600"></i>
-                                <span>Recordatorio Celular (.ICS)</span>
+                                <i class="fa-regular fa-calendar-plus text-brand-600" aria-hidden="true"></i>
+                                <span>Recordatorio (.ICS)</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Section 2: Google Calendar & Gmail Notification (For clients with Email/Google) -->
+                    <!-- Integración Google Calendar y Gmail -->
                     <div class="pt-3 border-t border-slate-200/80 space-y-2">
                         <span class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-envelope text-brand-600"></i> ¿Tienes cuenta Gmail o correo?
+                            <i class="fa-solid fa-envelope text-brand-600" aria-hidden="true"></i> Agenda en Google Calendar y notificación Gmail
                         </span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer"
                                class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-brands fa-google"></i>
-                                <span>Agendar en Google Calendar</span>
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Google Calendar</span>
                             </a>
 
                             <a id="mailtoConfirmBtn" href="#"
                                class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Notificar por Correo</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                <span>Enviar por Gmail / Correo</span>
                             </a>
                         </div>
                     </div>
@@ -502,23 +494,21 @@
         </div>
     </div>
 
-    <!-- LOCAL HISTORY MODAL -->
-    <div id="historyModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+    <!-- Modal: Historial de Citas Locales -->
+    <div id="historyModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="historyModalTitle" role="dialog" aria-modal="true">
         <div id="historyBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
         <div class="flex min-h-full items-center justify-center p-4">
             <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-lg border border-slate-200">
                 <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-clock-rotate-left text-brand-600"></i>
-                        <h3 class="font-bold text-slate-900 text-base">Historial de Citas Guardadas</h3>
+                        <i class="fa-solid fa-clock-rotate-left text-brand-600" aria-hidden="true"></i>
+                        <h3 class="font-bold text-slate-900 text-base" id="historyModalTitle">Historial de Citas Guardadas</h3>
                     </div>
                     <button type="button" id="closeHistoryBtn" aria-label="Cerrar historial" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
-                        <i class="fa-solid fa-xmark"></i>
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div id="historyList" class="p-6 max-h-[65vh] overflow-y-auto space-y-3">
-                    <!-- Populated safely via DOM methods -->
-                </div>
+                <div id="historyList" class="p-6 max-h-[65vh] overflow-y-auto space-y-3"></div>
                 <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
                     <button type="button" id="clearHistoryBtn" class="text-xs text-rose-600 hover:text-rose-700 font-semibold">
                         Borrar historial local
@@ -531,20 +521,19 @@
         </div>
     </div>
 
-    <!-- Hardened Interactive Logic (Strict IIFE to avoid global scope pollution) -->
     <script>
         (function () {
             'use strict';
 
-            // Immutable Configuration & Allowlists
+            // Configuración inmutable y listas permitidas
             const CONFIG = Object.freeze({
                 TECHNICIAN_NAME: 'Johann Fernando Pitto',
                 TECHNICIAN_EMAIL: 'johannfernandopitto@gmail.com',
                 TECHNICIAN_WHATSAPP: '573226218053',
                 TECHNICIAN_PHONE_DISPLAY: '322 621 8053',
-                STORAGE_KEY: 'pc_maintenance_appointments_v2',
+                STORAGE_KEY: 'pc_maintenance_appointments_v3',
                 MAX_HISTORY_ITEMS: 20,
-                COOLDOWN_MS: 5000,
+                COOLDOWN_MS: 4000,
                 ALLOWED_SERVICE_TYPES: Object.freeze({
                     preventivo: 'Mantenimiento Preventivo',
                     correctivo: 'Mantenimiento Correctivo'
@@ -561,13 +550,36 @@
                 ])
             });
 
-            // Rate-limiting & active ticket state
             let lastSubmissionTimestamp = 0;
             let cooldownTimerId = null;
             let currentActiveAppointment = null;
+            let lastFocusedElement = null;
 
             /**
-             * Generates a deterministic, clean ticket code (e.g., CITA-4829) from timestamp/id.
+             * Obtiene la fecha local actual en formato YYYY-MM-DD sin desfases de zona horaria.
+             */
+            function getLocalTodayIsoDate() {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            /**
+             * Obtiene una fecha máxima de un año en formato YYYY-MM-DD.
+             */
+            function getMaxAllowedIsoDate() {
+                const maxDate = new Date();
+                maxDate.setFullYear(maxDate.getFullYear() + 1);
+                const year = maxDate.getFullYear();
+                const month = String(maxDate.getMonth() + 1).padStart(2, '0');
+                const day = String(maxDate.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            /**
+             * Genera un código de tarjeta legible (Ej: CITA-4821).
              */
             function generateAppointmentCode(numericId) {
                 const suffix = String(Math.abs(Number(numericId) || Date.now()) % 10000).padStart(4, '0');
@@ -575,25 +587,158 @@
             }
 
             /**
-             * Sanitizes plain text by stripping HTML tags, angle brackets, and ASCII control chars.
+             * Limpia texto plano eliminando caracteres HTML/control y limitando longitud.
              */
-// ... existing code ... -->
+            function sanitizePlainText(value, maxLength) {
+                if (typeof value !== 'string') return '';
+                const limit = typeof maxLength === 'number' && maxLength > 0 ? maxLength : 500;
+                return value
+                    .replace(/[<>]/g, '')
+                    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                    .slice(0, limit);
+            }
+
             /**
-             * Constructs WhatsApp URL safely using URL and URLSearchParams (Ticket Card format for clients without email).
+             * Valida y limpia el nombre del cliente.
+             */
+            function validateAndSanitizeName(rawName) {
+                const clean = sanitizePlainText(rawName, 80);
+                if (clean.length < 2) return null;
+                const namePattern = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'\-]+$/;
+                return namePattern.test(clean) ? clean : null;
+            }
+
+            /**
+             * Valida y normaliza un número de celular/WhatsApp (7 a 15 dígitos).
+             */
+            function validateAndSanitizePhone(rawPhone) {
+                if (typeof rawPhone !== 'string') return null;
+                const cleaned = rawPhone.replace(/[^\d+\s\-]/g, '').trim();
+                const digitsOnly = cleaned.replace(/\D/g, '');
+                if (digitsOnly.length < 7 || digitsOnly.length > 15) return null;
+                return cleaned.slice(0, 20);
+            }
+
+            /**
+             * Valida que la fecha YYYY-MM-DD sea real y esté dentro del rango permitido.
+             */
+            function validateDateRange(dateStr) {
+                if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+                    return false;
+                }
+                const parts = dateStr.split('-').map(Number);
+                const checkDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                if (
+                    checkDate.getFullYear() !== parts[0] ||
+                    checkDate.getMonth() !== parts[1] - 1 ||
+                    checkDate.getDate() !== parts[2]
+                ) {
+                    return false;
+                }
+                const todayStr = getLocalTodayIsoDate();
+                const maxStr = getMaxAllowedIsoDate();
+                return dateStr >= todayStr && dateStr <= maxStr;
+            }
+
+            /**
+             * Formatea fecha y hora en español legible.
+             */
+            function formatFriendlyDate(dateStr, timeStr) {
+                try {
+                    const [y, m, d] = dateStr.split('-').map(Number);
+                    const [hh, mm] = timeStr.split(':').map(Number);
+                    const dt = new Date(y, m - 1, d, hh, mm || 0);
+                    if (Number.isNaN(dt.getTime())) {
+                        return `${dateStr} a las ${timeStr}`;
+                    }
+                    const datePart = dt.toLocaleDateString('es-CO', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    const timePart = dt.toLocaleTimeString('es-CO', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                    return `${datePart} - ${timePart}`;
+                } catch (_err) {
+                    return `${dateStr} a las ${timeStr}`;
+                }
+            }
+
+            /**
+             * Verifica que una URL externa pertenezca a los destinos permitidos.
+             */
+            function isTrustedExternalUrl(urlString) {
+                try {
+                    const parsed = new URL(urlString);
+                    if (parsed.protocol === 'https:') {
+                        if (parsed.hostname === 'calendar.google.com' && parsed.pathname === '/calendar/render') {
+                            return true;
+                        }
+                        if (parsed.hostname === 'wa.me' && parsed.pathname === `/${CONFIG.TECHNICIAN_WHATSAPP}`) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    if (parsed.protocol === 'mailto:') {
+                        return decodeURIComponent(parsed.pathname).toLowerCase() === CONFIG.TECHNICIAN_EMAIL.toLowerCase();
+                    }
+                    return false;
+                } catch (_err) {
+                    return false;
+                }
+            }
+
+            /**
+             * Construye la URL de Google Calendar prellenada con el invitado johannfernandopitto@gmail.com.
+             */
+            function buildGoogleCalendarUrl(appointment) {
+                const cleanDate = appointment.date.replace(/-/g, '');
+                const [startHour, startMin] = appointment.time.split(':').map(Number);
+                const endHour = Math.min(startHour + 1, 23);
+                const startStr = `${cleanDate}T${String(startHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
+                const endStr = `${cleanDate}T${String(endHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
+
+                const details = [
+                    `Código de cita: ${appointment.code}`,
+                    `Tipo de mantenimiento: ${appointment.serviceLabel}`,
+                    `Cliente: ${appointment.name}`,
+                    `Celular / WhatsApp: ${appointment.phone}`,
+                    appointment.address ? `Dirección: ${appointment.address}` : null,
+                    `Situación del equipo: ${appointment.issue}`,
+                    `Técnico asignado: ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`
+                ].filter(Boolean).join('\n');
+
+                const url = new URL('https://calendar.google.com/calendar/render');
+                url.searchParams.set('action', 'TEMPLATE');
+                url.searchParams.set('text', `${appointment.serviceLabel} (${appointment.code}) - ${appointment.name}`);
+                url.searchParams.set('dates', `${startStr}/${endStr}`);
+                url.searchParams.set('details', details);
+                url.searchParams.set('location', appointment.address || 'Servicio a Domicilio');
+                url.searchParams.set('add', CONFIG.TECHNICIAN_EMAIL);
+                return url.toString();
+            }
+
+            /**
+             * Construye la URL de WhatsApp con formato de tarjeta de cita para el técnico.
              */
             function buildWhatsAppUrl(appointment) {
                 const message = [
-                    `🎫 *TARJETA DE CITA AGENDADA (${appointment.code})*`,
+                    `🎫 *TARJETA DE CITA (${appointment.code})*`,
                     `🔧 *Servicio:* ${appointment.serviceLabel}`,
-                    `━━━━━━━━━━━━━━━━━━━━━━`,
+                    `━━━━━━━━━━━━━━━━━━━━`,
                     `👤 *Cliente:* ${appointment.name}`,
-                    `📱 *Contacto:* ${appointment.phone}`,
+                    `📱 *WhatsApp:* ${appointment.phone}`,
                     `📅 *Fecha y Hora:* ${appointment.friendlyDateTime}`,
                     appointment.address ? `📍 *Dirección:* ${appointment.address}` : null,
                     `💻 *Situación:* ${appointment.issue}`,
-                    `━━━━━━━━━━━━━━━━━━━━━━`,
-                    `👨‍🔧 *Técnico:* ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`,
-                    `✅ Solicitud generada desde el portal web.`
+                    `━━━━━━━━━━━━━━━━━━━━`,
+                    `👨‍🔧 *Técnico:* ${CONFIG.TECHNICIAN_NAME} (${CONFIG.TECHNICIAN_PHONE_DISPLAY})`
                 ].filter(Boolean).join('\n');
 
                 const url = new URL(`https://wa.me/${CONFIG.TECHNICIAN_WHATSAPP}`);
@@ -602,23 +747,20 @@
             }
 
             /**
-             * Constructs mailto URL safely using URL and URLSearchParams.
+             * Construye la URL mailto hacia johannfernandopitto@gmail.com.
              */
             function buildMailtoUrl(appointment) {
                 const subject = `Nueva Cita [${appointment.code}]: ${appointment.serviceLabel} - ${appointment.name}`;
                 const body = [
                     'Hola Johann,',
                     '',
-                    `Solicito agendar un servicio técnico a domicilio (${appointment.code}) con los siguientes datos:`,
-                    '',
+                    `Se ha generado una cita (${appointment.code}) con los siguientes datos:`,
+                    `- Tipo de mantenimiento: ${appointment.serviceLabel}`,
                     `- Cliente: ${appointment.name}`,
-                    `- Teléfono: ${appointment.phone}`,
-                    `- Fecha y Hora: ${appointment.friendlyDateTime}`,
-                    `- Tipo de Mantenimiento: ${appointment.serviceLabel}`,
+                    `- Celular / WhatsApp: ${appointment.phone}`,
+                    `- Fecha y hora: ${appointment.friendlyDateTime}`,
                     appointment.address ? `- Dirección: ${appointment.address}` : null,
-                    `- Situación del equipo: ${appointment.issue}`,
-                    '',
-                    'Saludos.'
+                    `- Situación del equipo: ${appointment.issue}`
                 ].filter(Boolean).join('\n');
 
                 const url = new URL(`mailto:${CONFIG.TECHNICIAN_EMAIL}`);
@@ -628,7 +770,7 @@
             }
 
             /**
-             * Escapes text safely according to RFC 5545 for offline .ICS calendar files.
+             * Escapa texto según RFC 5545 para archivos .ICS.
              */
             function escapeIcsText(text) {
                 return String(text || '')
@@ -639,90 +781,94 @@
             }
 
             /**
-             * Generates and downloads a valid offline .ICS calendar reminder file (no Google/email account required).
+             * Descarga un archivo de recordatorio .ICS sin requerir cuenta de correo.
              */
             function downloadAppointmentIcs(appointment) {
                 if (!appointment) return;
+                try {
+                    const cleanDate = appointment.date.replace(/-/g, '');
+                    const [startHour, startMin] = appointment.time.split(':').map(Number);
+                    const endHour = Math.min(startHour + 1, 23);
 
-                const cleanDate = appointment.date.replace(/-/g, '');
-                const [startHour, startMin] = appointment.time.split(':').map(Number);
-                const endHour = startHour + 1;
+                    const dtStart = `${cleanDate}T${String(startHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
+                    const dtEnd = `${cleanDate}T${String(endHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
 
-                const dtStart = `${cleanDate}T${String(startHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
-                const dtEnd = `${cleanDate}T${String(endHour).padStart(2, '0')}${String(startMin).padStart(2, '0')}00`;
+                    const now = new Date();
+                    const dtStamp = [
+                        now.getUTCFullYear(),
+                        String(now.getUTCMonth() + 1).padStart(2, '0'),
+                        String(now.getUTCDate()).padStart(2, '0'),
+                        'T',
+                        String(now.getUTCHours()).padStart(2, '0'),
+                        String(now.getUTCMinutes()).padStart(2, '0'),
+                        String(now.getUTCSeconds()).padStart(2, '0'),
+                        'Z'
+                    ].join('');
 
-                const now = new Date();
-                const dtStamp = [
-                    now.getUTCFullYear(),
-                    String(now.getUTCMonth() + 1).padStart(2, '0'),
-                    String(now.getUTCDate()).padStart(2, '0'),
-                    'T',
-                    String(now.getUTCHours()).padStart(2, '0'),
-                    String(now.getUTCMinutes()).padStart(2, '0'),
-                    String(now.getUTCSeconds()).padStart(2, '0'),
-                    'Z'
-                ].join('');
+                    const description = [
+                        `Código: ${appointment.code}`,
+                        `Servicio: ${appointment.serviceLabel}`,
+                        `Cliente: ${appointment.name} (${appointment.phone})`,
+                        appointment.address ? `Dirección: ${appointment.address}` : null,
+                        `Situación: ${appointment.issue}`,
+                        `Técnico: ${CONFIG.TECHNICIAN_NAME} - ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`
+                    ].filter(Boolean).join('\n');
 
-                const description = [
-                    `Código: ${appointment.code}`,
-                    `Servicio: ${appointment.serviceLabel}`,
-                    `Cliente: ${appointment.name} (${appointment.phone})`,
-                    appointment.address ? `Dirección: ${appointment.address}` : null,
-                    `Situación: ${appointment.issue}`,
-                    `Técnico: ${CONFIG.TECHNICIAN_NAME} - WhatsApp ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`
-                ].filter(Boolean).join('\n');
+                    const icsContent = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Soporte Tecnico PC//Agendador Domicilio//ES',
+                        'CALSCALE:GREGORIAN',
+                        'METHOD:PUBLISH',
+                        'BEGIN:VEVENT',
+                        `UID:${appointment.code}-${appointment.id}@soportetecnicopc.local`,
+                        `DTSTAMP:${dtStamp}`,
+                        `DTSTART:${dtStart}`,
+                        `DTEND:${dtEnd}`,
+                        `SUMMARY:${escapeIcsText(`${appointment.serviceLabel} (${appointment.code})`)}`,
+                        `DESCRIPTION:${escapeIcsText(description)}`,
+                        `LOCATION:${escapeIcsText(appointment.address || 'Servicio a Domicilio')}`,
+                        'STATUS:CONFIRMED',
+                        'BEGIN:VALARM',
+                        'TRIGGER:-PT30M',
+                        'ACTION:DISPLAY',
+                        'DESCRIPTION:Recordatorio de cita de mantenimiento de computador',
+                        'END:VALARM',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ].join('\r\n');
 
-                const icsLines = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Soporte Tecnico PC//Agendador Domicilio//ES',
-                    'CALSCALE:GREGORIAN',
-                    'METHOD:PUBLISH',
-                    'BEGIN:VEVENT',
-                    `UID:${appointment.code}-${appointment.id}@soportetecnicopc.local`,
-                    `DTSTAMP:${dtStamp}`,
-                    `DTSTART:${dtStart}`,
-                    `DTEND:${dtEnd}`,
-                    `SUMMARY:${escapeIcsText(`${appointment.serviceLabel} (${appointment.code}) - Soporte PC`)}`,
-                    `DESCRIPTION:${escapeIcsText(description)}`,
-                    `LOCATION:${escapeIcsText(appointment.address || 'Servicio a Domicilio')}`,
-                    'STATUS:CONFIRMED',
-                    'BEGIN:VALARM',
-                    'TRIGGER:-PT30M',
-                    'ACTION:DISPLAY',
-                    'DESCRIPTION:Recordatorio de Mantenimiento de Computador',
-                    'END:VALARM',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ].join('\r\n');
-
-                const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-                const blobUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = `${appointment.code}_Mantenimiento_PC.ics`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = `${appointment.code}_Mantenimiento_PC.ics`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                    showModalFeedback('Recordatorio (.ICS) descargado correctamente.');
+                } catch (_err) {
+                    showModalFeedback('No se pudo generar el archivo .ICS en este navegador. Puedes usar WhatsApp o Google Calendar.');
+                }
             }
 
             /**
-             * Wraps canvas text cleanly across multiple lines within maxWidth.
+             * Dibuja texto ajustado por ancho en el canvas.
              */
             function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-                const words = String(text || '').split(/\s+/);
+                const words = String(text || '').split(/\s+/).filter(Boolean);
                 let line = '';
                 let currentY = y;
                 let lineCount = 0;
 
                 for (let i = 0; i < words.length; i += 1) {
                     const testLine = line ? `${line} ${words[i]}` : words[i];
-                    const metrics = ctx.measureText(testLine);
-                    if (metrics.width > maxWidth && line) {
+                    if (ctx.measureText(testLine).width > maxWidth && line) {
                         lineCount += 1;
                         if (maxLines && lineCount >= maxLines) {
-                            ctx.fillText(`${line.slice(0, Math.max(0, line.length - 3))}...`, x, currentY);
+                            const clipped = line.length > 3 ? `${line.slice(0, line.length - 3)}...` : '...';
+                            ctx.fillText(clipped, x, currentY);
                             return currentY + lineHeight;
                         }
                         ctx.fillText(line, x, currentY);
@@ -740,156 +886,178 @@
             }
 
             /**
-             * Renders a sleek, high-resolution Digital Appointment Card PNG using HTML5 Canvas (zero external libraries).
+             * Dibuja un rectángulo redondeado compatible con navegadores antiguos y modernos.
              */
-            function downloadAppointmentCardPng(appointment) {
-                if (!appointment) return;
-
-                const canvas = document.createElement('canvas');
-                const width = 900;
-                const height = 620;
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return;
-
-                // Outer Card Background
-                ctx.fillStyle = '#f8fafc';
-                ctx.fillRect(0, 0, width, height);
-
-                // Top Header Gradient
-                const headerGrad = ctx.createLinearGradient(0, 0, width, 165);
-                headerGrad.addColorStop(0, '#0f172a');
-                headerGrad.addColorStop(0.6, '#1e293b');
-                headerGrad.addColorStop(1, '#1e3a8a');
-                ctx.fillStyle = headerGrad;
-                ctx.fillRect(0, 0, width, 165);
-
-                // Brand Subtitle
-                ctx.fillStyle = '#93c5fd';
-                ctx.font = 'bold 16px Inter, system-ui, sans-serif';
-                ctx.fillText('SOPORTE TÉCNICO PC  •  SERVICIO A DOMICILIO', 44, 48);
-
-                // Ticket Code Pill
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            function drawRoundedRect(ctx, x, y, w, h, r) {
+                const radius = Math.min(r, w / 2, h / 2);
                 ctx.beginPath();
-                ctx.roundRect(width - 210, 26, 166, 36, 10);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 17px monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText(appointment.code, width - 127, 50);
-                ctx.textAlign = 'left';
-
-                // Main Service Title
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '800 32px Inter, system-ui, sans-serif';
-                ctx.fillText(appointment.serviceLabel, 44, 104);
-
-                // Status Badge
-                ctx.fillStyle = '#10b981';
-                ctx.beginPath();
-                ctx.roundRect(44, 120, 175, 28, 14);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 13px Inter, system-ui, sans-serif';
-                ctx.fillText('✓ CITA CONFIRMADA', 62, 139);
-
-                // Dashed Ticket Perforation Line
-                ctx.strokeStyle = '#cbd5e1';
-                ctx.lineWidth = 2;
-                ctx.setLineDash([8, 6]);
-                ctx.beginPath();
-                ctx.moveTo(36, 195);
-                ctx.lineTo(width - 36, 195);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                // Details Boxes
-                const drawFieldBox = (x, y, w, h, label, value, highlight) => {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.strokeStyle = '#e2e8f0';
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.roundRect(x, y, w, h, 14);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    ctx.fillStyle = '#64748b';
-                    ctx.font = 'bold 12px Inter, system-ui, sans-serif';
-                    ctx.fillText(label.toUpperCase(), x + 18, y + 26);
-
-                    ctx.fillStyle = highlight ? '#1d4ed8' : '#0f172a';
-                    ctx.font = 'bold 18px Inter, system-ui, sans-serif';
-                    drawWrappedCanvasText(ctx, value, x + 18, y + 52, w - 36, 22, 1);
-                };
-
-                drawFieldBox(44, 218, 396, 74, 'Cliente', appointment.name, false);
-                drawFieldBox(460, 218, 396, 74, 'Teléfono / WhatsApp', appointment.phone, false);
-                drawFieldBox(44, 306, 812, 74, 'Fecha y Hora Programada', appointment.friendlyDateTime, true);
-
-                // Issue & Address Box
-                ctx.fillStyle = '#ffffff';
-                ctx.strokeStyle = '#e2e8f0';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.roundRect(44, 394, 812, 134, 14);
-                ctx.fill();
-                ctx.stroke();
-
-                let textCursorY = 420;
-                if (appointment.address) {
-                    ctx.fillStyle = '#64748b';
-                    ctx.font = 'bold 12px Inter, system-ui, sans-serif';
-                    ctx.fillText('DIRECCIÓN / BARRIO:', 62, textCursorY);
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = '600 15px Inter, system-ui, sans-serif';
-                    ctx.fillText(appointment.address.slice(0, 68), 220, textCursorY);
-                    textCursorY += 28;
-                }
-
-                ctx.fillStyle = '#64748b';
-                ctx.font = 'bold 12px Inter, system-ui, sans-serif';
-                ctx.fillText('SITUACIÓN DEL EQUIPO:', 62, textCursorY);
-                ctx.fillStyle = '#334155';
-                ctx.font = '500 15px Inter, system-ui, sans-serif';
-                drawWrappedCanvasText(ctx, appointment.issue, 62, textCursorY + 24, 776, 22, 3);
-
-                // Bottom Technician Footer Bar
-                ctx.fillStyle = '#f1f5f9';
-                ctx.fillRect(0, height - 64, width, 64);
-                ctx.strokeStyle = '#e2e8f0';
-                ctx.beginPath();
-                ctx.moveTo(0, height - 64);
-                ctx.lineTo(width, height - 64);
-                ctx.stroke();
-
-                ctx.fillStyle = '#334155';
-                ctx.font = 'bold 15px Inter, system-ui, sans-serif';
-                ctx.fillText(`Técnico: ${CONFIG.TECHNICIAN_NAME}`, 44, height - 27);
-
-                ctx.fillStyle = '#047857';
-                ctx.font = 'bold 16px Inter, system-ui, sans-serif';
-                ctx.textAlign = 'right';
-                ctx.fillText(`WhatsApp Directo: ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`, width - 44, height - 27);
-                ctx.textAlign = 'left';
-
-                // Trigger safe PNG download
-                canvas.toBlob((blob) => {
-                    if (!blob) return;
-                    const blobUrl = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = blobUrl;
-                    link.download = `Tarjeta_${appointment.code}.png`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-                }, 'image/png');
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
             }
 
             /**
-             * Validates and sanitizes an appointment record loaded from localStorage.
+             * Genera y descarga la tarjeta de cita en formato PNG mediante HTML5 Canvas.
+             */
+            function downloadAppointmentCardPng(appointment) {
+                if (!appointment) return;
+                try {
+                    const canvas = document.createElement('canvas');
+                    const width = 900;
+                    const height = 620;
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) {
+                        showModalFeedback('Tu navegador no soporta exportación de imagen en este momento.');
+                        return;
+                    }
+
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(0, 0, width, height);
+
+                    const headerGrad = ctx.createLinearGradient(0, 0, width, 165);
+                    headerGrad.addColorStop(0, '#0f172a');
+                    headerGrad.addColorStop(0.6, '#1e293b');
+                    headerGrad.addColorStop(1, '#1e3a8a');
+                    ctx.fillStyle = headerGrad;
+                    ctx.fillRect(0, 0, width, 165);
+
+                    ctx.fillStyle = '#93c5fd';
+                    ctx.font = 'bold 16px Inter, system-ui, sans-serif';
+                    ctx.fillText('SOPORTE TÉCNICO PC  •  SERVICIO A DOMICILIO', 44, 48);
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                    drawRoundedRect(ctx, width - 210, 26, 166, 36, 10);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 17px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(appointment.code, width - 127, 50);
+                    ctx.textAlign = 'left';
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 32px Inter, system-ui, sans-serif';
+                    ctx.fillText(appointment.serviceLabel, 44, 104);
+
+                    ctx.fillStyle = '#10b981';
+                    drawRoundedRect(ctx, 44, 120, 175, 28, 14);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 13px Inter, system-ui, sans-serif';
+                    ctx.fillText('✓ CITA PROGRAMADA', 62, 139);
+
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([8, 6]);
+                    ctx.beginPath();
+                    ctx.moveTo(36, 195);
+                    ctx.lineTo(width - 36, 195);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    const drawFieldBox = (x, y, w, h, label, value, highlight) => {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.strokeStyle = '#e2e8f0';
+                        ctx.lineWidth = 1.5;
+                        drawRoundedRect(ctx, x, y, w, h, 14);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+                        ctx.fillText(label.toUpperCase(), x + 18, y + 26);
+
+                        ctx.fillStyle = highlight ? '#1d4ed8' : '#0f172a';
+                        ctx.font = 'bold 18px Inter, system-ui, sans-serif';
+                        drawWrappedCanvasText(ctx, value, x + 18, y + 52, w - 36, 22, 1);
+                    };
+
+                    drawFieldBox(44, 218, 396, 74, 'Cliente', appointment.name, false);
+                    drawFieldBox(460, 218, 396, 74, 'Celular / WhatsApp', appointment.phone, false);
+                    drawFieldBox(44, 306, 812, 74, 'Fecha y Hora', appointment.friendlyDateTime, true);
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 1.5;
+                    drawRoundedRect(ctx, 44, 394, 812, 134, 14);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    let textY = 420;
+                    if (appointment.address) {
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+                        ctx.fillText('DIRECCIÓN / BARRIO:', 62, textY);
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = '600 15px Inter, system-ui, sans-serif';
+                        ctx.fillText(appointment.address.slice(0, 68), 220, textY);
+                        textY += 28;
+                    }
+
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+                    ctx.fillText('SITUACIÓN DEL EQUIPO:', 62, textY);
+                    ctx.fillStyle = '#334155';
+                    ctx.font = '500 15px Inter, system-ui, sans-serif';
+                    drawWrappedCanvasText(ctx, appointment.issue, 62, textY + 24, 776, 22, 3);
+
+                    ctx.fillStyle = '#f1f5f9';
+                    ctx.fillRect(0, height - 64, width, 64);
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.beginPath();
+                    ctx.moveTo(0, height - 64);
+                    ctx.lineTo(width, height - 64);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#334155';
+                    ctx.font = 'bold 15px Inter, system-ui, sans-serif';
+                    ctx.fillText(`Técnico: ${CONFIG.TECHNICIAN_NAME}`, 44, height - 27);
+
+                    ctx.fillStyle = '#047857';
+                    ctx.font = 'bold 16px Inter, system-ui, sans-serif';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`WhatsApp: ${CONFIG.TECHNICIAN_PHONE_DISPLAY}`, width - 44, height - 27);
+                    ctx.textAlign = 'left';
+
+                    if (typeof canvas.toBlob === 'function') {
+                        canvas.toBlob((blob) => {
+                            if (!blob) {
+                                showModalFeedback('No se pudo crear la imagen PNG.');
+                                return;
+                            }
+                            const blobUrl = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = blobUrl;
+                            link.download = `Tarjeta_${appointment.code}.png`;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                            showModalFeedback('Tarjeta descargada en formato .PNG.');
+                        }, 'image/png');
+                    } else {
+                        const dataUrl = canvas.toDataURL('image/png');
+                        const link = document.createElement('a');
+                        link.href = dataUrl;
+                        link.download = `Tarjeta_${appointment.code}.png`;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showModalFeedback('Tarjeta descargada en formato .PNG.');
+                    }
+                } catch (_err) {
+                    showModalFeedback('Ocurrió un error al exportar la tarjeta PNG.');
+                }
+            }
+
+            /**
+             * Valida y normaliza un registro de cita proveniente de localStorage.
              */
             function sanitizeStoredRecord(rawItem) {
                 if (!rawItem || typeof rawItem !== 'object') return null;
@@ -910,8 +1078,11 @@
                 const issue = sanitizePlainText(rawItem.issue || '', 500);
                 if (!issue) return null;
 
-                const numericId = typeof rawItem.id === 'number' ? rawItem.id : Date.now();
-                const sanitized = {
+                const numericId = typeof rawItem.id === 'number' && Number.isFinite(rawItem.id)
+                    ? rawItem.id
+                    : Date.now();
+
+                const record = {
                     id: numericId,
                     code: generateAppointmentCode(numericId),
                     serviceKey,
@@ -925,19 +1096,109 @@
                     friendlyDateTime: formatFriendlyDate(rawItem.date, rawItem.time)
                 };
 
-                // Recompute URLs deterministically rather than trusting stored URL strings
-                sanitized.calendarUrl = buildGoogleCalendarUrl(sanitized);
-                sanitized.whatsappUrl = buildWhatsAppUrl(sanitized);
-                sanitized.mailtoUrl = buildMailtoUrl(sanitized);
-                return sanitized;
+                record.calendarUrl = buildGoogleCalendarUrl(record);
+                record.whatsappUrl = buildWhatsAppUrl(record);
+                record.mailtoUrl = buildMailtoUrl(record);
+                return record;
             }
 
             /**
-             * Safely reads and schema-validates appointment history from localStorage.
+             * Lee el historial desde localStorage de forma segura.
              */
-// ... existing code ... -->
+            function getStoredAppointments() {
+                try {
+                    const raw = window.localStorage.getItem(CONFIG.STORAGE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    if (!Array.isArray(parsed)) return [];
+                    return parsed
+                        .map(sanitizeStoredRecord)
+                        .filter(Boolean)
+                        .slice(0, CONFIG.MAX_HISTORY_ITEMS);
+                } catch (_err) {
+                    return [];
+                }
+            }
+
+            /**
+             * Guarda una cita en localStorage y actualiza el contador visual.
+             */
+            function saveAppointmentToHistory(appointment) {
+                try {
+                    const current = getStoredAppointments();
+                    const updated = [appointment, ...current].slice(0, CONFIG.MAX_HISTORY_ITEMS);
+                    window.localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(updated));
+                } catch (_err) {
+                    // Ignora si el almacenamiento está restringido o lleno
+                }
+                updateHistoryBadge();
+            }
+
+            /**
+             * Limpia el historial local.
+             */
+            function clearHistory() {
+                try {
+                    window.localStorage.removeItem(CONFIG.STORAGE_KEY);
+                } catch (_err) {
+                    // Ignora errores de acceso a localStorage
+                }
+                updateHistoryBadge();
+                renderHistoryList();
+            }
+
+            /**
+             * Actualiza el badge del botón "Mis Citas".
+             */
+            function updateHistoryBadge() {
+                const badge = document.getElementById('historyBadge');
+                if (!badge) return;
+                const list = getStoredAppointments();
+                if (list.length > 0) {
+                    badge.textContent = String(list.length);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.textContent = '0';
+                    badge.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Renderiza el historial de citas usando únicamente nodos DOM seguros.
+             */
+            function renderHistoryList() {
+                const container = document.getElementById('historyList');
+                if (!container) return;
+
+                while (container.firstChild) {
+                    container.removeChild(container.firstChild);
+                }
+
+                const items = getStoredAppointments();
+                if (items.length === 0) {
+                    const emptyWrapper = document.createElement('div');
+                    emptyWrapper.className = 'text-center py-8 space-y-2';
+
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-regular fa-calendar-xmark text-3xl text-slate-300';
+                    icon.setAttribute('aria-hidden', 'true');
+
+                    const msg = document.createElement('p');
+                    msg.className = 'text-sm text-slate-500 font-medium';
+                    msg.textContent = 'Aún no tienes citas guardadas en este dispositivo.';
+
+                    emptyWrapper.appendChild(icon);
+                    emptyWrapper.appendChild(msg);
+                    container.appendChild(emptyWrapper);
+                    return;
+                }
+
+                items.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2';
+
                     const headerRow = document.createElement('div');
-                    headerRow.className = 'flex items-center justify-between gap-2';
+                    headerRow.className = 'flex items-center justify-between gap-2 flex-wrap';
 
                     const badgeGroup = document.createElement('div');
                     badgeGroup.className = 'flex items-center gap-1.5 flex-wrap';
@@ -957,7 +1218,7 @@
                     badgeGroup.appendChild(serviceBadge);
 
                     const dateSpan = document.createElement('span');
-                    dateSpan.className = 'text-[11px] text-slate-500 font-medium text-right';
+                    dateSpan.className = 'text-[11px] text-slate-500 font-medium';
                     dateSpan.textContent = item.friendlyDateTime;
 
                     headerRow.appendChild(badgeGroup);
@@ -984,30 +1245,37 @@
                     viewCardBtn.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800';
                     const ticketIcon = document.createElement('i');
                     ticketIcon.className = 'fa-solid fa-ticket';
+                    ticketIcon.setAttribute('aria-hidden', 'true');
                     viewCardBtn.appendChild(ticketIcon);
                     viewCardBtn.appendChild(document.createTextNode(' Ver Tarjeta'));
                     viewCardBtn.addEventListener('click', () => {
-                        toggleHistoryModal(false);
+                        closeHistoryModal();
                         displayAppointmentCardModal(item);
                     });
 
                     const waLink = document.createElement('a');
-                    waLink.href = item.whatsappUrl;
+                    if (isTrustedExternalUrl(item.whatsappUrl)) {
+                        waLink.href = item.whatsappUrl;
+                    }
                     waLink.target = '_blank';
                     waLink.rel = 'noopener noreferrer';
                     waLink.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700';
                     const waIcon = document.createElement('i');
                     waIcon.className = 'fa-brands fa-whatsapp';
+                    waIcon.setAttribute('aria-hidden', 'true');
                     waLink.appendChild(waIcon);
                     waLink.appendChild(document.createTextNode(' WhatsApp'));
 
                     const calLink = document.createElement('a');
-                    calLink.href = item.calendarUrl;
+                    if (isTrustedExternalUrl(item.calendarUrl)) {
+                        calLink.href = item.calendarUrl;
+                    }
                     calLink.target = '_blank';
                     calLink.rel = 'noopener noreferrer';
                     calLink.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700';
                     const calIcon = document.createElement('i');
                     calIcon.className = 'fa-brands fa-google';
+                    calIcon.setAttribute('aria-hidden', 'true');
                     calLink.appendChild(calIcon);
                     calLink.appendChild(document.createTextNode(' Calendar'));
 
@@ -1019,16 +1287,33 @@
                     card.appendChild(clientP);
                     card.appendChild(issueP);
                     card.appendChild(actionsRow);
-
                     container.appendChild(card);
                 });
             }
 
             /**
-             * Populates and opens the Digital Appointment Ticket Modal safely.
+             * Muestra mensaje de retroalimentación dentro del modal de la tarjeta.
+             */
+            function showModalFeedback(message) {
+                const box = document.getElementById('modalFeedbackBox');
+                if (!box) return;
+                box.textContent = message;
+                box.classList.remove('hidden');
+            }
+
+            function hideModalFeedback() {
+                const box = document.getElementById('modalFeedbackBox');
+                if (!box) return;
+                box.textContent = '';
+                box.classList.add('hidden');
+            }
+
+            /**
+             * Abre y rellena el modal con la tarjeta de cita generada.
              */
             function displayAppointmentCardModal(appointment) {
                 currentActiveAppointment = appointment;
+                hideModalFeedback();
 
                 const calendarUrl = appointment.calendarUrl || buildGoogleCalendarUrl(appointment);
                 const whatsappUrl = appointment.whatsappUrl || buildWhatsAppUrl(appointment);
@@ -1042,10 +1327,12 @@
                 document.getElementById('summaryIssue').textContent = appointment.issue;
 
                 const addressRow = document.getElementById('summaryAddressRow');
+                const addressSpan = document.getElementById('summaryAddress');
                 if (appointment.address) {
-                    document.getElementById('summaryAddress').textContent = appointment.address;
+                    addressSpan.textContent = appointment.address;
                     addressRow.classList.remove('hidden');
                 } else {
+                    addressSpan.textContent = '';
                     addressRow.classList.add('hidden');
                 }
 
@@ -1059,11 +1346,129 @@
                     document.getElementById('mailtoConfirmBtn').setAttribute('href', mailtoUrl);
                 }
 
-                openConfirmationModal();
+                lastFocusedElement = document.activeElement;
+                const modal = document.getElementById('confirmationModal');
+                modal.classList.remove('hidden');
+                document.getElementById('closeConfirmationBtn').focus();
             }
 
-            function clearHistory() {
-// ... existing code ... -->
+            function closeConfirmationModal() {
+                const modal = document.getElementById('confirmationModal');
+                modal.classList.add('hidden');
+                hideModalFeedback();
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                    lastFocusedElement.focus();
+                    lastFocusedElement = null;
+                }
+            }
+
+            function openHistoryModal() {
+                renderHistoryList();
+                lastFocusedElement = document.activeElement;
+                const modal = document.getElementById('historyModal');
+                modal.classList.remove('hidden');
+                document.getElementById('closeHistoryBtn').focus();
+            }
+
+            function closeHistoryModal() {
+                const modal = document.getElementById('historyModal');
+                modal.classList.add('hidden');
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                    lastFocusedElement.focus();
+                    lastFocusedElement = null;
+                }
+            }
+
+            /**
+             * Muestra un mensaje de error en el formulario.
+             */
+            function showFormError(message) {
+                const alertBox = document.getElementById('formAlert');
+                const alertText = document.getElementById('formAlertText');
+                if (!alertBox || !alertText) return;
+                alertText.textContent = message;
+                alertBox.classList.remove('hidden');
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function hideFormError() {
+                const alertBox = document.getElementById('formAlert');
+                const alertText = document.getElementById('formAlertText');
+                if (!alertBox || !alertText) return;
+                alertText.textContent = '';
+                alertBox.classList.add('hidden');
+            }
+
+            /**
+             * Actualiza el contador de caracteres de la descripción.
+             */
+            function updateCharCounter() {
+                const textarea = document.getElementById('equipmentIssue');
+                const counter = document.getElementById('charCounter');
+                if (!textarea || !counter) return;
+                const len = textarea.value.length;
+                counter.textContent = `${len} / 500`;
+            }
+
+            /**
+             * Actualiza los estilos visuales de las tarjetas de tipo de mantenimiento.
+             */
+            function updateServiceCards() {
+                const group = document.getElementById('serviceTypeGroup');
+                if (!group) return;
+                const labels = group.querySelectorAll('label');
+                labels.forEach((label) => {
+                    const input = label.querySelector('input[type="radio"]');
+                    const card = label.querySelector('.service-card');
+                    const indicator = label.querySelector('.radio-indicator');
+                    const dot = label.querySelector('.radio-dot');
+                    if (!input || !card || !indicator || !dot) return;
+
+                    const isPreventivo = input.value === 'preventivo';
+                    if (input.checked) {
+                        card.classList.remove('border-slate-200', 'bg-slate-50/50', 'border-emerald-600', 'bg-emerald-50/60', 'border-brand-600', 'bg-brand-50/60');
+                        indicator.classList.remove('border-slate-300', 'border-emerald-600', 'border-brand-600');
+                        dot.classList.remove('opacity-0', 'opacity-100', 'bg-emerald-600', 'bg-brand-600');
+
+                        if (isPreventivo) {
+                            card.classList.add('border-emerald-600', 'bg-emerald-50/60');
+                            indicator.classList.add('border-emerald-600');
+                            dot.classList.add('opacity-100', 'bg-emerald-600');
+                        } else {
+                            card.classList.add('border-brand-600', 'bg-brand-50/60');
+                            indicator.classList.add('border-brand-600');
+                            dot.classList.add('opacity-100', 'bg-brand-600');
+                        }
+                    } else {
+                        card.classList.remove('border-emerald-600', 'bg-emerald-50/60', 'border-brand-600', 'bg-brand-50/60');
+                        indicator.classList.remove('border-emerald-600', 'border-brand-600');
+                        dot.classList.remove('opacity-100', 'bg-emerald-600', 'bg-brand-600');
+
+                        card.classList.add('border-slate-200', 'bg-slate-50/50');
+                        indicator.classList.add('border-slate-300');
+                        dot.classList.add('opacity-0', isPreventivo ? 'bg-emerald-600' : 'bg-brand-600');
+                    }
+                });
+            }
+
+            /**
+             * Activa un breve enfriamiento para evitar envíos repetidos accidentales.
+             */
+            function startSubmitCooldown() {
+                const btn = document.getElementById('submitBookingBtn');
+                const btnText = document.getElementById('submitBtnText');
+                if (!btn || !btnText) return;
+
+                lastSubmissionTimestamp = Date.now();
+                if (cooldownTimerId) {
+                    clearInterval(cooldownTimerId);
+                    cooldownTimerId = null;
+                }
+
+                let secondsLeft = Math.ceil(CONFIG.COOLDOWN_MS / 1000);
+                btn.disabled = true;
+                btnText.textContent = `Tarjeta generada (${secondsLeft}s)...`;
+
                 cooldownTimerId = setInterval(() => {
                     secondsLeft -= 1;
                     if (secondsLeft <= 0) {
@@ -1077,13 +1482,69 @@
                 }, 1000);
             }
 
-            function updateRadioVisuals() {
-// ... existing code ... -->
-                // Confirmation modal controls
+            /**
+             * Inicialización segura cuando el DOM esté listo.
+             */
+            document.addEventListener('DOMContentLoaded', () => {
+                // Configurar enlaces directos de WhatsApp en encabezado y panel lateral
+                const defaultWaUrl = `https://wa.me/${CONFIG.TECHNICIAN_WHATSAPP}`;
+                const headerWa = document.getElementById('headerWhatsappLink');
+                const asideWa = document.getElementById('asideWhatsappLink');
+                if (headerWa && isTrustedExternalUrl(defaultWaUrl)) headerWa.setAttribute('href', defaultWaUrl);
+                if (asideWa && isTrustedExternalUrl(defaultWaUrl)) asideWa.setAttribute('href', defaultWaUrl);
+
+                // Configurar límites de fecha en el input de fecha
+                const dateInput = document.getElementById('visitDate');
+                const todayIso = getLocalTodayIsoDate();
+                const maxIso = getMaxAllowedIsoDate();
+                if (dateInput) {
+                    dateInput.setAttribute('min', todayIso);
+                    dateInput.setAttribute('max', maxIso);
+                    dateInput.value = todayIso;
+                }
+
+                // Sincronizar tarjetas de tipo de mantenimiento y contador de caracteres
+                updateServiceCards();
+                updateCharCounter();
+                updateHistoryBadge();
+
+                document.querySelectorAll('input[name="serviceType"]').forEach((radio) => {
+                    radio.addEventListener('change', updateServiceCards);
+                });
+
+                const issueTextarea = document.getElementById('equipmentIssue');
+                if (issueTextarea) {
+                    issueTextarea.addEventListener('input', updateCharCounter);
+                }
+
+                // Chips rápidos de síntomas/situaciones permitidas
+                document.querySelectorAll('.symptom-chip').forEach((chip) => {
+                    chip.addEventListener('click', () => {
+                        const symptomText = chip.getAttribute('data-symptom');
+                        if (!CONFIG.ALLOWED_SYMPTOMS.includes(symptomText) || !issueTextarea) return;
+
+                        const current = sanitizePlainText(issueTextarea.value, 500);
+                        if (!current) {
+                            issueTextarea.value = symptomText;
+                        } else if (!current.toLowerCase().includes(symptomText.toLowerCase())) {
+                            issueTextarea.value = `${current}. ${symptomText}`.slice(0, 500);
+                        }
+                        updateCharCounter();
+                        issueTextarea.focus();
+                    });
+                });
+
+                // Eventos de modales
                 document.getElementById('closeConfirmationBtn').addEventListener('click', closeConfirmationModal);
                 document.getElementById('confirmationBackdrop').addEventListener('click', closeConfirmationModal);
 
-                // Digital Card PNG & Offline .ICS Download Controls (No-Email Workflow)
+                document.getElementById('openHistoryBtn').addEventListener('click', openHistoryModal);
+                document.getElementById('closeHistoryBtn').addEventListener('click', closeHistoryModal);
+                document.getElementById('closeHistoryFooterBtn').addEventListener('click', closeHistoryModal);
+                document.getElementById('historyBackdrop').addEventListener('click', closeHistoryModal);
+                document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+
+                // Botones de descarga (.PNG y .ICS)
                 document.getElementById('downloadCardPngBtn').addEventListener('click', () => {
                     downloadAppointmentCardPng(currentActiveAppointment);
                 });
@@ -1091,9 +1552,86 @@
                     downloadAppointmentIcs(currentActiveAppointment);
                 });
 
-                // Escape key closes active modals
+                // Cerrar modales con tecla Escape
                 document.addEventListener('keydown', (event) => {
-// ... existing code ... -->
+                    if (event.key === 'Escape') {
+                        const confirmModal = document.getElementById('confirmationModal');
+                        const historyModal = document.getElementById('historyModal');
+                        if (confirmModal && !confirmModal.classList.contains('hidden')) {
+                            closeConfirmationModal();
+                        } else if (historyModal && !historyModal.classList.contains('hidden')) {
+                            closeHistoryModal();
+                        }
+                    }
+                });
+
+                // Envío y validación del formulario
+                const form = document.getElementById('bookingForm');
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    hideFormError();
+
+                    // Verificar honeypot anti-bots
+                    const honeypot = document.getElementById('websiteUrl');
+                    if (honeypot && honeypot.value.trim() !== '') {
+                        showFormError('No se pudo procesar la solicitud.');
+                        return;
+                    }
+
+                    // Verificar enfriamiento entre envíos
+                    const nowTs = Date.now();
+                    if (nowTs - lastSubmissionTimestamp < CONFIG.COOLDOWN_MS) {
+                        showFormError('Espera unos segundos antes de generar otra tarjeta de cita.');
+                        return;
+                    }
+
+                    const checkedRadio = form.querySelector('input[name="serviceType"]:checked');
+                    const serviceKey = checkedRadio && Object.prototype.hasOwnProperty.call(CONFIG.ALLOWED_SERVICE_TYPES, checkedRadio.value)
+                        ? checkedRadio.value
+                        : null;
+
+                    const rawName = document.getElementById('clientName').value;
+                    const rawPhone = document.getElementById('clientPhone').value;
+                    const rawDate = document.getElementById('visitDate').value;
+                    const rawTime = document.getElementById('visitTime').value;
+                    const rawAddress = document.getElementById('clientAddress').value;
+                    const rawIssue = document.getElementById('equipmentIssue').value;
+
+                    const validName = validateAndSanitizeName(rawName);
+                    const validPhone = validateAndSanitizePhone(rawPhone);
+                    const cleanAddress = sanitizePlainText(rawAddress, 120);
+                    const cleanIssue = sanitizePlainText(rawIssue, 500);
+
+                    if (!serviceKey) {
+                        showFormError('Selecciona si el mantenimiento es preventivo o correctivo.');
+                        return;
+                    }
+                    if (!validName) {
+                        showFormError('Ingresa un nombre válido (solo letras, espacios o guiones, mínimo 2 caracteres).');
+                        document.getElementById('clientName').focus();
+                        return;
+                    }
+                    if (!validPhone) {
+                        showFormError('Ingresa un número de celular o WhatsApp válido (entre 7 y 15 dígitos).');
+                        document.getElementById('clientPhone').focus();
+                        return;
+                    }
+                    if (!validateDateRange(rawDate)) {
+                        showFormError('Selecciona una fecha válida desde hoy hasta dentro de un año.');
+                        document.getElementById('visitDate').focus();
+                        return;
+                    }
+                    if (!CONFIG.ALLOWED_TIMES.includes(rawTime)) {
+                        showFormError('Selecciona una hora válida dentro del horario disponible.');
+                        document.getElementById('visitTime').focus();
+                        return;
+                    }
+                    if (!cleanIssue || cleanIssue.length < 4) {
+                        showFormError('Describe brevemente la situación o el servicio que requiere el equipo.');
+                        document.getElementById('equipmentIssue').focus();
+                        return;
+                    }
+
                     const appointmentId = Date.now();
                     const appointment = {
                         id: appointmentId,
@@ -1113,9 +1651,7 @@
                     appointment.whatsappUrl = buildWhatsAppUrl(appointment);
                     appointment.mailtoUrl = buildMailtoUrl(appointment);
 
-                    // Persist sanitized record locally
                     saveAppointmentToHistory(appointment);
-
                     startSubmitCooldown();
                     displayAppointmentCardModal(appointment);
                 });
